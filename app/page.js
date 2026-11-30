@@ -123,13 +123,6 @@ useEffect(() => {
   loadBookings(user.id);
 }, [user?.id, supabase]);
 
-
-    return () => {
-      mounted = false;
-      listener.subscription.unsubscribe();
-    };
-  }, [supabase]);
-
   async function loadProfile(id) {
     const { data } = await supabase
       .from("tbluser").select("*").eq("user_id", id).maybeSingle();
