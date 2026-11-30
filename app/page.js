@@ -88,40 +88,36 @@ export default function Page() {
   const [notice, setNotice] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
 
-  
-useEffect(() => {
-  let mounted = true;
+  useEffect(() => {
+    let mounted = true;
 
-  supabase.auth.getUser().then(({ data }) => {
-    if (!mounted) return;
-    setUser(data.user || null);
-    setLoading(false);
-  });
+    supabase.auth.getUser().then(({ data }) => {
+      if (!mounted) return;
+      setUser(data.user || null);
+      setLoading(false);
+      if (data.user) loadProfile(data.user.id);
+    });
 
-  const { data: listener } = supabase.auth.onAuthStateChange(
-    (_event, session) => {
-      if (mounted) {
-        setUser(session?.user || null);
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        if (!mounted) return;
+        const currentUser = session?.user || null;
+        setUser(currentUser);
+        if (currentUser) {
+          loadProfile(currentUser.id);
+          loadBookings(currentUser.id);
+        } else {
+          setProfile(null);
+          setBookings([]);
+        }
       }
-    }
-  );
+    );
 
-  return () => {
-    mounted = false;
-    listener.subscription.unsubscribe();
-  };
-}, [supabase]);
-
-useEffect(() => {
-  if (!user?.id) {
-    setProfile(null);
-    setBookings([]);
-    return;
-  }
-
-  loadProfile(user.id);
-  loadBookings(user.id);
-}, [user?.id, supabase]);
+    return () => {
+      mounted = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [supabase]);
 
   async function loadProfile(id) {
     const { data } = await supabase
