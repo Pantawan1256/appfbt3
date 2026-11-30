@@ -32,3 +32,294 @@
 footer{position:relative;z-index:1;text-align:center;color:#77998d;font-size:11px;padding:15px 0 0}
 @media(min-width:768px){.app-background{padding:45px 30px}.prototype-layout{max-width:480px}}
 @media(max-width:480px){.app-background{padding:10px 0}.page-heading{margin:15px 0}.page-heading h1{font-size:27px}.live-preview{border-radius:0;border:0;min-height:90vh;box-shadow:none}.phone-screen{min-height:90vh}.prototype-controls{padding:0 12px}}
+
+/* =====================================
+   STAYEASY - MEMBER SYSTEM DESIGN
+   Mint Green Premium Theme
+===================================== */
+
+.auth {
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background:
+    radial-gradient(circle at 10% 15%, #b8f3df 0, transparent 30%),
+    radial-gradient(circle at 90% 85%, #c8f5e7 0, transparent 30%),
+    linear-gradient(135deg, #effdf7, #e1f7ee);
+  font-family: Arial, sans-serif;
+}
+
+/* กล่องแนะนำด้านบน */
+
+.authhero {
+  width: 390px;
+  min-height: 540px;
+  padding: 55px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(145deg, #0f766e, #14b8a6, #34d399);
+  border-radius: 28px 0 0 28px;
+  box-shadow: 0 20px 55px rgba(15, 118, 110, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.authhero::before,
+.authhero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.authhero::before {
+  width: 230px;
+  height: 230px;
+  top: -90px;
+  right: -70px;
+}
+
+.authhero::after {
+  width: 180px;
+  height: 180px;
+  bottom: -70px;
+  left: -60px;
+}
+
+.authhero svg,
+.authhero h1,
+.authhero p {
+  position: relative;
+  z-index: 1;
+}
+
+.authhero svg {
+  margin-bottom: 20px;
+  padding: 15px;
+  width: 85px;
+  height: 85px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.authhero h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.authhero p {
+  margin-top: 12px;
+  color: #e0fff5;
+  font-size: 15px;
+}
+
+/* กล่องฟอร์มสมาชิก */
+
+.authbody {
+  width: 440px;
+  min-height: 540px;
+  padding: 42px 38px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 0 28px 28px 0;
+  box-shadow: 0 20px 55px rgba(15, 118, 110, 0.13);
+}
+
+.authbody h2 {
+  color: #115e59;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 12px 0 25px;
+}
+
+/* ปุ่มเปลี่ยนหน้า */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: #ecfdf5;
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.tabs button {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.25s;
+}
+
+.tabs button:hover {
+  color: #0f766e;
+}
+
+.tabs button.on {
+  background: #0f766e;
+  color: white;
+  box-shadow: 0 5px 14px rgba(15, 118, 110, 0.2);
+}
+
+/* ฟอร์ม */
+
+.authbody form {
+  display: flex;
+  flex-direction: column;
+}
+
+.authbody label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 12px 0 7px;
+}
+
+.authbody input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #dcece5;
+  border-radius: 12px;
+  outline: none;
+  color: #134e4a;
+  background: #f8fdfb;
+  font-size: 14px;
+  transition: 0.25s;
+  box-sizing: border-box;
+}
+
+.authbody input::placeholder {
+  color: #a0b7ae;
+}
+
+.authbody input:focus {
+  border-color: #14b8a6;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12);
+}
+
+/* ปุ่มหลัก */
+
+.authbody button.primary {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 25px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.18);
+}
+
+.authbody button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(15, 118, 110, 0.25);
+}
+
+.authbody button.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ข้อความแจ้งเตือน */
+
+.authbody .message {
+  margin-top: 18px;
+  padding: 12px 15px;
+  border-radius: 11px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* หน้าบัญชีของฉัน */
+
+.authbody > p {
+  padding: 13px 15px;
+  margin: 10px 0;
+  border-radius: 11px;
+  background: #f0fdf8;
+  color: #334155;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .auth {
+    flex-direction: column;
+    padding: 20px 14px;
+  }
+
+  .authhero {
+    width: 100%;
+    min-height: 180px;
+    padding: 28px 20px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .authhero svg {
+    width: 55px;
+    height: 55px;
+    padding: 9px;
+    margin-bottom: 8px;
+  }
+
+  .authhero h1 {
+    font-size: 29px;
+  }
+
+  .authhero p {
+    margin: 7px 0 0;
+  }
+
+  .authbody {
+    width: 100%;
+    max-width: 440px;
+    min-height: auto;
+    padding: 28px 22px;
+    border-radius: 0 0 24px 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .authbody {
+    padding: 23px 16px;
+  }
+
+  .authhero h1 {
+    font-size: 26px;
+  }
+}
