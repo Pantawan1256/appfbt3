@@ -1,164 +1,757 @@
- "use client";
 
-import { useState } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import {
-  Plane, Bell, Search, MapPin, CalendarDays, Users, ChevronRight,
-  Heart, Star, Home, Bookmark, User, SlidersHorizontal, Wifi, Coffee,
-  Car, Utensils, Bath, ArrowLeft, CheckCircle2, CreditCard, Wallet, Landmark
+  Home, Search, Heart, LogOut, MapPin,
+  CalendarDays, Users, ArrowLeft, Wifi,
+  Car, Coffee, Waves, CheckCircle2,
+  UserPlus, LogIn
 } from "lucide-react";
 
 const hotels = [
-  { id: 1, name: "โรงแรมเมฆินทร์วิว", location: "เชียงใหม่ ประเทศไทย", rating: "4.8", reviews: 1250, price: 1299, image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800", description: "โรงแรมบรรยากาศดี วิวสวย พร้อมสิ่งอำนวยความสะดวกครบครัน" },
-  { id: 2, name: "โรงแรมเดอะบลู", location: "เชียงใหม่ ประเทศไทย", rating: "4.7", reviews: 856, price: 1199, image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800", description: "ที่พักสไตล์โมเดิร์น เหมาะสำหรับการพักผ่อน" },
-  { id: 3, name: "โรงแรมซันไรส์", location: "กรุงเทพมหานคร ประเทศไทย", rating: "4.9", reviews: 650, price: 1799, image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800", description: "โรงแรมหรูใจกลางเมือง เดินทางสะดวก" },
-  { id: 4, name: "โรงแรมกรีนรีสอร์ท", location: "ภูเก็ต ประเทศไทย", rating: "4.6", reviews: 743, price: 1599, image: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=800", description: "รีสอร์ทท่ามกลางธรรมชาติ พร้อมสระว่ายน้ำ" }
-];
-const money = n => n.toLocaleString("th-TH");
-
-function StatusBar() {
-  return <div className="status-bar"><span>9:41</span><span>●●● ▰ ▰</span></div>;
-}
-function BottomNav({ active, setActive }) {
-  const items = [
-    ["home", "หน้าหลัก", Home], ["search", "ค้นหา", Search],
-    ["favorite", "รายการโปรด", Bookmark], ["profile", "บัญชี", User]
-  ];
-  return <nav className="bottom-nav">{items.map(([id, label, Icon]) =>
-    <button key={id} className={`nav-item ${active === id ? "active" : ""}`} onClick={() => setActive(id)}>
-      <Icon size={19}/><small>{label}</small>
-    </button>)}</nav>;
-}
-function HotelCard({ hotel, favorite, toggleFavorite, onSelect }) {
-  return <article className="hotel-card">
-    <img src={hotel.image} alt={hotel.name} className="hotel-image"/>
-    <div className="hotel-info">
-      <div className="hotel-title-row"><strong>{hotel.name}</strong>
-        <button className="heart-button" aria-label="บันทึกรายการโปรด" onClick={() => toggleFavorite(hotel.id)}>
-          <Heart size={19} fill={favorite ? "#e35d76" : "none"} color={favorite ? "#e35d76" : "#555"}/>
-        </button>
-      </div>
-      <div className="rating"><Star size={12} fill="#e8aa35" color="#e8aa35"/>{hotel.rating} ({hotel.reviews} รีวิว)</div>
-      <div className="hotel-location"><MapPin size={12}/>{hotel.location}</div>
-      <div className="price-row"><strong>฿{money(hotel.price)}</strong><span>/ คืน</span></div>
-      <button className="detail-link" onClick={() => onSelect(hotel)}>ดูรายละเอียด <ChevronRight size={14}/></button>
-    </div>
-  </article>;
-}
-function HomeScreen({ favorites, toggleFavorite, onSelect, setActive }) {
-  const [destination, setDestination] = useState("เชียงใหม่");
-  const [date, setDate] = useState("12 - 13 พ.ย. 2569");
-  const [guests, setGuests] = useState("ผู้เข้าพัก 1 คน");
-  return <div className="phone-screen">
-    <StatusBar/>
-    <header className="app-header">
-      <div className="brand"><div className="brand-icon"><Plane size={21}/></div>
-        <div><h2>StayEasy</h2><small>จองที่พักง่าย ๆ ทุกการเดินทาง</small></div>
-      </div><Bell size={21}/>
-    </header>
-    <div className="hero">
-      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900" alt="โรงแรม"/>
-      <div className="hero-overlay"><h2>พักสบาย<br/>ทุกการเดินทาง</h2><p>ค้นพบที่พักดี ๆ ในราคาที่ใช่</p></div>
-    </div>
-    <div className="search-box">
-      <div className="search-field"><MapPin size={17}/><input value={destination} onChange={e => setDestination(e.target.value)} placeholder="เลือกจุดหมายปลายทาง"/><ChevronRight size={16}/></div>
-      <div className="search-field"><CalendarDays size={17}/><input value={date} onChange={e => setDate(e.target.value)} aria-label="วันที่เข้าพัก"/><ChevronRight size={16}/></div>
-      <div className="search-field"><Users size={17}/><select value={guests} onChange={e => setGuests(e.target.value)}>
-        <option>ผู้เข้าพัก 1 คน</option><option>ผู้เข้าพัก 2 คน</option><option>ผู้เข้าพัก 3 คน</option><option>ผู้เข้าพัก 4 คน</option>
-      </select><ChevronRight size={16}/></div>
-      <button className="primary-button" onClick={() => setActive("search")}><Search size={17}/> ค้นหาที่พัก</button>
-    </div>
-    <section className="section">
-      <div className="section-heading"><strong>แนะนำสำหรับคุณ</strong><button onClick={() => setActive("search")}>ดูทั้งหมด →</button></div>
-      <div className="recommend-grid">{hotels.slice(0, 2).map(h => <div className="recommend-card" key={h.id}>
-        <img src={h.image} alt={h.name}/>
-        <button className="recommend-heart" onClick={() => toggleFavorite(h.id)}><Heart size={16} fill={favorites.includes(h.id) ? "#e35d76" : "none"}/></button>
-        <strong>{h.name}</strong><small>★ {h.rating} · ฿{money(h.price)}</small>
-        <button onClick={() => onSelect(h)}>ดูที่พัก</button>
-      </div>)}</div>
-    </section>
-    <BottomNav active="home" setActive={setActive}/>
-  </div>;
-}
-function SearchScreen({ favorites, toggleFavorite, onSelect, setActive }) {
-  const [filter, setFilter] = useState("ทั้งหมด");
-  const [sort, setSort] = useState("แนะนำ");
-  const list = hotels.filter(h => filter === "ราคาไม่เกิน 1,300" ? h.price <= 1300 : filter === "ราคามากกว่า 1,300" ? h.price > 1300 : true)
-    .sort((a, b) => sort === "ราคาถูกที่สุด" ? a.price - b.price : a.id - b.id);
-  return <div className="phone-screen"><StatusBar/>
-    <div className="screen-header"><button onClick={() => setActive("home")}><ArrowLeft/></button><strong>ผลการค้นหา</strong><SlidersHorizontal size={20}/></div>
-    <div className="location-date"><span><MapPin size={14}/> กรุงเทพฯ ประเทศไทย</span><span><CalendarDays size={14}/> 12-13 พ.ย. 2569</span></div>
-    <div className="filter-row">
-      <select value={filter} onChange={e => setFilter(e.target.value)}><option>ทั้งหมด</option><option>ราคาไม่เกิน 1,300</option><option>ราคามากกว่า 1,300</option></select>
-      <select value={sort} onChange={e => setSort(e.target.value)}><option>แนะนำ</option><option>ราคาถูกที่สุด</option></select>
-      <button onClick={() => setFilter("ทั้งหมด")}>รีเซ็ต</button>
-    </div>
-    <div className="result-count">พบที่พัก {list.length} แห่ง</div>
-    <div className="results-list">{list.map(h => <HotelCard key={h.id} hotel={h} favorite={favorites.includes(h.id)} toggleFavorite={toggleFavorite} onSelect={onSelect}/>)}</div>
-    <BottomNav active="search" setActive={setActive}/>
-  </div>;
-}
-function DetailScreen({ hotel, onBook, setActive }) {
-  return <div className="phone-screen detail-screen">
-    <div className="detail-cover"><img src={hotel.image} alt={hotel.name}/>
-      <div className="cover-top"><button onClick={() => setActive("search")}><ArrowLeft/></button><div><Heart/><Bookmark/></div></div><span className="image-count">1 / 10</span>
-    </div>
-    <div className="detail-content">
-      <div className="detail-title"><div><h3>{hotel.name}</h3><div className="rating"><Star size={13} fill="#e8aa35" color="#e8aa35"/>{hotel.rating} ({hotel.reviews} รีวิว)</div><small><MapPin size={12}/>{hotel.location}</small></div>
-        <div className="detail-price"><strong>฿{money(hotel.price)}</strong><small>/ คืน</small></div>
-      </div>
-      <div className="amenities"><div><Wifi/><small>Wi-Fi ฟรี</small></div><div><Car/><small>ที่จอดรถ</small></div><div><Coffee/><small>อาหารเช้า</small></div><div><Bath/><small>สระว่ายน้ำ</small></div><div><Utensils/><small>ห้องอาหาร</small></div></div>
-      <section className="detail-section"><h4>รายละเอียดที่พัก</h4><p>{hotel.description}</p></section>
-      <section className="room-card"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=500" alt="ห้องพัก"/><div><strong>ห้องดีลักซ์ เตียงใหญ่</strong><small>2 คน | 1 เตียงใหญ่</small><strong>฿{money(hotel.price)} / คืน</strong></div></section>
-      <button className="primary-button book-button" onClick={onBook}>จองห้องพัก</button>
-    </div>
-  </div>;
-}
-function BookingScreen({ hotel, onComplete, setActive, bookingDone }) {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [payment, setPayment] = useState("card");
-  const total = hotel.price + 200;
-  if (bookingDone) return <div className="phone-screen success-screen"><StatusBar/><div className="success-content">
-    <CheckCircle2 size={75} color="#269c7c"/><h2>จองสำเร็จแล้ว!</h2><p>ขอบคุณที่เลือกใช้บริการ StayEasy</p>
-    <div className="success-detail"><strong>{hotel.name}</strong><span>ยอดชำระ ฿{money(total)}</span><span>สถานะ: ยืนยันการจองแล้ว</span></div>
-    <button className="primary-button" onClick={() => setActive("home")}>กลับหน้าหลัก</button>
-  </div></div>;
-  return <div className="phone-screen booking-screen"><StatusBar/>
-    <div className="screen-header"><button onClick={() => setActive("detail")}><ArrowLeft/></button><strong>ยืนยันการจอง</strong><CheckCircle2 size={21} color="#269c7c"/></div>
-    <div className="booking-hotel"><img src={hotel.image} alt={hotel.name}/><div><strong>{hotel.name}</strong><small>เช็กอิน 12 พ.ย. 2569</small><small>เช็กเอาต์ 13 พ.ย. 2569</small><small>ผู้เข้าพัก 1 คน</small></div></div>
-    <section className="booking-section"><h4>สรุปค่าใช้จ่าย</h4><div className="bill-row"><span>ราคาห้องพัก</span><span>฿{money(hotel.price)}</span></div><div className="bill-row"><span>ค่าบริการ</span><span>฿200</span></div><div className="bill-row total"><strong>รวมทั้งหมด</strong><strong>฿{money(total)}</strong></div></section>
-    <section className="booking-section"><h4>ข้อมูลผู้เข้าพัก</h4><label>ชื่อ-นามสกุล</label><input placeholder="กรอกชื่อ-นามสกุล" value={name} onChange={e => setName(e.target.value)}/><label>เบอร์โทรศัพท์</label><input placeholder="กรอกเบอร์โทรศัพท์" value={phone} onChange={e => setPhone(e.target.value)}/></section>
-    <section className="booking-section"><h4>ช่องทางการชำระเงิน</h4>
-      {[["card","บัตรเครดิต / เดบิต",CreditCard],["wallet","พร้อมเพย์",Wallet],["bank","โอนเงินผ่านธนาคาร",Landmark]].map(([id,title,Icon]) =>
-        <label className="payment-option" key={id}><input type="radio" name="payment" checked={payment === id} onChange={() => setPayment(id)}/><Icon size={18}/><span>{title}</span></label>)}
-    </section>
-    <button className="primary-button confirm-button" disabled={!name.trim() || !/^0[0-9]{9}$/.test(phone)} onClick={onComplete}>ยืนยันการจอง ฿{money(total)}</button>
-    <small className="secure-text">🔒 ข้อมูลของคุณได้รับการปกป้อง</small>
-  </div>;
-}
-export default function StayEasy() {
-  const [favorites, setFavorites] = useState([]);
-  const [selectedHotel, setSelectedHotel] = useState(hotels[0]);
-  const [active, setActive] = useState("home");
-  const [bookingDone, setBookingDone] = useState(false);
-  const toggleFavorite = id => setFavorites(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
-  const selectHotel = hotel => { setSelectedHotel(hotel); setActive("detail"); setBookingDone(false); };
-  let screen;
-  switch (active) {
-    case "search": screen = <SearchScreen favorites={favorites} toggleFavorite={toggleFavorite} onSelect={selectHotel} setActive={setActive}/>; break;
-    case "favorite": screen = <div className="phone-screen"><StatusBar/><div className="screen-header"><strong>รายการโปรด</strong><Heart color="#269c7c"/></div><div className="results-list">
-      {hotels.filter(h => favorites.includes(h.id)).map(h => <HotelCard key={h.id} hotel={h} favorite toggleFavorite={toggleFavorite} onSelect={selectHotel}/>)}{favorites.length === 0 && <p className="empty-state">ยังไม่มีรายการโปรด</p>}
-    </div><BottomNav active="favorite" setActive={setActive}/></div>; break;
-    case "profile": screen = <div className="phone-screen"><StatusBar/><div className="screen-header"><strong>บัญชีของฉัน</strong></div><div className="profile-content"><div className="profile-avatar"><User size={40}/></div><h3>ผู้ใช้งาน StayEasy</h3><p>ยินดีต้อนรับสู่ StayEasy</p><div className="profile-menu"><span>ข้อมูลส่วนตัว <ChevronRight/></span><span>การจองของฉัน <ChevronRight/></span><span>รายการโปรด ({favorites.length}) <ChevronRight/></span><span>ตั้งค่าบัญชี <ChevronRight/></span><span>ช่วยเหลือ <ChevronRight/></span></div></div><BottomNav active="profile" setActive={setActive}/></div>; break;
-    case "detail": screen = <DetailScreen hotel={selectedHotel} onBook={() => setActive("booking")} setActive={setActive}/>; break;
-    case "booking": screen = <BookingScreen hotel={selectedHotel} onComplete={() => setBookingDone(true)} setActive={setActive} bookingDone={bookingDone}/>; break;
-    default: screen = <HomeScreen favorites={favorites} toggleFavorite={toggleFavorite} onSelect={selectHotel} setActive={setActive}/>;
+  {
+    id: 1,
+    name: "โรงแรมแกรนด์ริเวอร์",
+    place: "เชียงใหม่ ประเทศไทย",
+    price: 1299,
+    rating: 4.8,
+    review: 125,
+    distance: "1.5 กม. จากตัวเมือง",
+    img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900",
+    desc: "โรงแรมบรรยากาศดี วิวสวย พร้อมสิ่งอำนวยความสะดวกครบครัน"
+  },
+  {
+    id: 2,
+    name: "โรงแรมเมลโล่บลู",
+    place: "กรุงเทพมหานคร ประเทศไทย",
+    price: 999,
+    rating: 4.5,
+    review: 86,
+    distance: "2 กม. จากสถานีรถไฟฟ้า",
+    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900",
+    desc: "ที่พักใจกลางเมือง เดินทางสะดวก ห้องพักสะอาด"
+  },
+  {
+    id: 3,
+    name: "โรงแรมซันเซ็ท",
+    place: "ภูเก็ต ประเทศไทย",
+    price: 1199,
+    rating: 4.7,
+    review: 65,
+    distance: "500 ม. จากชายหาด",
+    img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900",
+    desc: "พักผ่อนท่ามกลางธรรมชาติและวิวทะเล"
+  },
+  {
+    id: 4,
+    name: "โรงแรมกรีนเนเจอร์",
+    place: "เชียงราย ประเทศไทย",
+    price: 899,
+    rating: 4.6,
+    review: 74,
+    distance: "3 กม. จากใจกลางเมือง",
+    img: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=900",
+    desc: "โรงแรมสไตล์ธรรมชาติ เหมาะสำหรับวันพักผ่อน"
   }
-  return <main className="app-background"><div className="decor decor-one">✈</div><div className="decor decor-two">✈</div>
-    <div className="page-heading"><div className="brand-icon large"><Plane/></div><h1>StayEasy</h1><p>ค้นหาที่พักง่าย ๆ จองได้ทุกที่ ทุกเวลา</p></div>
-    <div className="prototype-layout"><div className="preview-label">หน้าจอแอปพลิเคชัน</div><div className="live-preview">{screen}</div>
-      <div className="prototype-controls">{[["home","หน้าหลัก"],["search","ผลการค้นหา"],["detail","รายละเอียด"],["booking","ยืนยันการจอง"],["favorite","รายการโปรด"],["profile","บัญชี"]].map(([id,label]) =>
-        <button key={id} className={active === id ? "control-active" : ""} onClick={() => setActive(id)}>{label}</button>)}</div>
-    </div><footer>© 2026 StayEasy Prototype | Hotel Booking Application</footer>
-  </main>;
+];
+
+export default function Page() {
+  // ระบบสมาชิก
+  const [users, setUsers] = useState([]);
+  const [user, setUser] = useState(null);
+  const [auth, setAuth] = useState("login");
+  const [msg, setMsg] = useState("");
+
+  const [rn, setRn] = useState("");
+  const [re, setRe] = useState("");
+  const [rp, setRp] = useState("");
+  const [rc, setRc] = useState("");
+  const [le, setLe] = useState("");
+  const [lp, setLp] = useState("");
+
+  // ระบบจองโรงแรม
+  const [screen, S] = useState("home");
+  const [hotel, H] = useState(hotels[0]);
+  const [fav, F] = useState([]);
+  const [dest, D] = useState("เชียงใหม่");
+  const [kw, K] = useState("");
+  const [ci, CI] = useState("2026-12-12");
+  const [co, CO] = useState("2026-12-13");
+  const [guest, G] = useState(1);
+  const [sort, Sort] = useState("recommended");
+  const [guestName, GN] = useState("");
+  const [phone, PH] = useState("");
+  const [payment, Pay] = useState("transfer");
+  const [receipt, R] = useState(null);
+
+  // โหลดข้อมูลสมาชิกจาก LocalStorage
+  useEffect(() => {
+    try {
+      const savedUsers = JSON.parse(
+        localStorage.getItem("se_users") || "[]"
+      );
+
+      const session = JSON.parse(
+        localStorage.getItem("se_session") || "null"
+      );
+
+      setUsers(savedUsers);
+
+      if (
+        session &&
+        savedUsers.some(x => x.email === session.email)
+      ) {
+        setUser(session);
+      }
+    } catch {
+      console.log("ไม่สามารถโหลดข้อมูลสมาชิกได้");
+    }
+  }, []);
+
+  const go = (page) => {
+    S(page);
+    window.scrollTo(0, 0);
+  };
+
+  const nights = Math.max(
+    1,
+    Math.ceil(
+      (new Date(co) - new Date(ci)) / 86400000
+    )
+  );
+
+  const total = hotel.price * nights + 200;
+
+  const list = hotels
+    .filter(h =>
+      (h.name + " " + h.place)
+        .toLowerCase()
+        .includes(kw.toLowerCase())
+    )
+    .sort((a, b) =>
+      sort === "price"
+        ? a.price - b.price
+        : sort === "rating"
+        ? b.rating - a.rating
+        : 0
+    );
+
+  // สมัครสมาชิก
+  function register(e) {
+    e.preventDefault();
+    setMsg("");
+
+    if (rp.length < 6) {
+      return setMsg("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
+    }
+
+    if (rp !== rc) {
+      return setMsg("รหัสผ่านยืนยันไม่ตรงกัน");
+    }
+
+    const email = re.trim().toLowerCase();
+
+    if (users.some(x => x.email === email)) {
+      return setMsg("อีเมลนี้มีบัญชีอยู่แล้ว");
+    }
+
+    const updatedUsers = [
+      ...users,
+      {
+        name: rn.trim(),
+        email,
+        password: rp
+      }
+    ];
+
+    setUsers(updatedUsers);
+
+    localStorage.setItem(
+      "se_users",
+      JSON.stringify(updatedUsers)
+    );
+
+    setLe(email);
+    setLp("");
+    setAuth("login");
+    setMsg("สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ");
+  }
+
+  // เข้าสู่ระบบ
+  function login(e) {
+    e.preventDefault();
+
+    const found = users.find(
+      x =>
+        x.email === le.trim().toLowerCase() &&
+        x.password === lp
+    );
+
+    if (!found) {
+      return setMsg("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+    }
+
+    const session = {
+      name: found.name,
+      email: found.email
+    };
+
+    setUser(session);
+
+    localStorage.setItem(
+      "se_session",
+      JSON.stringify(session)
+    );
+
+    setMsg("");
+    go("home");
+  }
+
+  // ออกจากระบบ
+  function logout() {
+    localStorage.removeItem("se_session");
+
+    setUser(null);
+    setLp("");
+    setAuth("login");
+    setMsg("");
+
+    go("home");
+  }
+
+  // เลือกโรงแรม
+  function chooseHotel(h) {
+    H(h);
+    go("detail");
+  }
+
+  // เพิ่ม / ลบรายการโปรด
+  function toggleFavorite(id) {
+    F(old =>
+      old.includes(id)
+        ? old.filter(x => x !== id)
+        : [...old, id]
+    );
+  }
+
+  // ยืนยันการจอง
+  function book() {
+    if (!guestName.trim()) {
+      return alert("กรุณากรอกชื่อผู้เข้าพัก");
+    }
+
+    if (!/^[0-9+\-\s]{9,15}$/.test(phone.trim())) {
+      return alert("กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง");
+    }
+
+    R({
+      id: "SE" + Date.now().toString().slice(-8),
+      name: guestName,
+      hotel: hotel.name,
+      date: ci,
+      total
+    });
+
+    go("success");
+  }
+
+  // หัวข้อหน้ารอง
+  const Header = ({ title }) => (
+    <header className="topbar">
+      <button onClick={() => go("home")}>
+        <ArrowLeft />
+      </button>
+      <b>{title}</b>
+      <span />
+    </header>
+  );
+
+  // รายการโรงแรม
+  const Row = ({ h }) => (
+    <article className="hotelrow">
+      <img
+        src={h.img}
+        alt={h.name}
+        onClick={() => chooseHotel(h)}
+      />
+
+      <div
+        className="hotelinfo"
+        onClick={() => chooseHotel(h)}
+      >
+        <b>{h.name}</b>
+        <small>⭐ {h.rating} ({h.review} รีวิว)</small>
+        <small>⌖ {h.distance}</small>
+        <strong>
+          ฿{h.price.toLocaleString()} / คืน
+        </strong>
+      </div>
+
+      <button
+        className="heart"
+        onClick={() => toggleFavorite(h.id)}
+      >
+        <Heart
+          fill={fav.includes(h.id) ? "#e45d68" : "none"}
+        />
+      </button>
+    </article>
+  );
+
+  // หน้าเข้าสู่ระบบ / สมัครสมาชิก
+  if (!user) {
+    return (
+      <main className="app">
+        <div className="auth">
+
+          <div className="authhero">
+            <b>▰ StayEasy</b>
+            <h1>
+              พักสบาย
+              <br />
+              ทุกการเดินทาง
+            </h1>
+            <p>จองที่พักง่าย ๆ ในทุกการเดินทาง</p>
+          </div>
+
+          <div className="authbody">
+
+            <div className="tabs">
+              <button
+                className={auth === "login" ? "on" : ""}
+                onClick={() => {
+                  setAuth("login");
+                  setMsg("");
+                }}
+              >
+                <LogIn /> เข้าสู่ระบบ
+              </button>
+
+              <button
+                className={auth === "register" ? "on" : ""}
+                onClick={() => {
+                  setAuth("register");
+                  setMsg("");
+                }}
+              >
+                <UserPlus /> สมัครสมาชิก
+              </button>
+            </div>
+
+            {auth === "login" ? (
+              <form onSubmit={login}>
+                <h2>ยินดีต้อนรับกลับ</h2>
+
+                <label>อีเมล</label>
+                <input
+                  type="email"
+                  required
+                  value={le}
+                  onChange={e => setLe(e.target.value)}
+                  placeholder="example@email.com"
+                />
+
+                <label>รหัสผ่าน</label>
+                <input
+                  type="password"
+                  required
+                  value={lp}
+                  onChange={e => setLp(e.target.value)}
+                  placeholder="กรอกรหัสผ่าน"
+                />
+
+                <button className="primary">
+                  เข้าสู่ระบบ
+                </button>
+
+                <p>
+                  ยังไม่มีบัญชี?
+                  <a onClick={() => {
+                    setAuth("register");
+                    setMsg("");
+                  }}>
+                    สมัครสมาชิก
+                  </a>
+                </p>
+              </form>
+            ) : (
+              <form onSubmit={register}>
+                <h2>สร้างบัญชีใหม่</h2>
+
+                <label>ชื่อ - นามสกุล</label>
+                <input
+                  required
+                  value={rn}
+                  onChange={e => setRn(e.target.value)}
+                  placeholder="ชื่อของคุณ"
+                />
+
+                <label>อีเมล</label>
+                <input
+                  type="email"
+                  required
+                  value={re}
+                  onChange={e => setRe(e.target.value)}
+                  placeholder="example@email.com"
+                />
+
+                <label>รหัสผ่าน (อย่างน้อย 6 ตัว)</label>
+                <input
+                  type="password"
+                  required
+                  value={rp}
+                  onChange={e => setRp(e.target.value)}
+                  placeholder="กำหนดรหัสผ่าน"
+                />
+
+                <label>ยืนยันรหัสผ่าน</label>
+                <input
+                  type="password"
+                  required
+                  value={rc}
+                  onChange={e => setRc(e.target.value)}
+                  placeholder="กรอกรหัสผ่านอีกครั้ง"
+                />
+
+                <button className="primary">
+                  สมัครสมาชิก
+                </button>
+
+                <p>
+                  มีบัญชีแล้ว?
+                  <a onClick={() => {
+                    setAuth("login");
+                    setMsg("");
+                  }}>
+                    เข้าสู่ระบบ
+                  </a>
+                </p>
+              </form>
+            )}
+
+            {msg && (
+              <p className="message">{msg}</p>
+            )}
+
+            <small className="disclaimer">
+              Prototype: บัญชีถูกเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น
+            </small>
+
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  // หน้าแอปหลังเข้าสู่ระบบ
+  return (
+    <main className="app">
+      <div className="phone">
+
+        {screen === "home" && (
+          <>
+            <section className="hero">
+
+              <nav>
+                <b>▰ StayEasy</b>
+                <span>สวัสดี, {user.name}</span>
+
+                <button
+                  className="logout"
+                  onClick={logout}
+                >
+                  <LogOut /> ออกจากระบบ
+                </button>
+              </nav>
+
+              <div className="herotext">
+                <h1>
+                  พักสบาย
+                  <br />
+                  ทุกการเดินทาง
+                </h1>
+                <p>ค้นหาที่พักดี ๆ ในราคาที่ใช่สำหรับคุณ</p>
+              </div>
+
+              <div className="searchbox">
+
+                <label>
+                  <MapPin /> จุดหมายปลายทาง
+                </label>
+
+                <input
+                  value={dest}
+                  onChange={e => {
+                    D(e.target.value);
+                    K(e.target.value);
+                  }}
+                />
+
+                <div className="dates">
+                  <div>
+                    <label><CalendarDays /> เช็กอิน</label>
+                    <input
+                      type="date"
+                      value={ci}
+                      onChange={e => CI(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label><CalendarDays /> เช็กเอาต์</label>
+                    <input
+                      type="date"
+                      min={ci}
+                      value={co}
+                      onChange={e => CO(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <label><Users /> ผู้เข้าพัก</label>
+
+                <div className="guest">
+                  <span>{guest} คน</span>
+                  <button onClick={() => G(Math.max(1, guest - 1))}>−</button>
+                  <button onClick={() => G(guest + 1)}>＋</button>
+                </div>
+
+                <button
+                  className="primary"
+                  onClick={() => go("search")}
+                >
+                  <Search /> ค้นหาที่พัก
+                </button>
+
+              </div>
+            </section>
+
+            <section className="section">
+              <h3>
+                แนะนำสำหรับคุณ
+                <button onClick={() => go("search")}>
+                  ดูทั้งหมด →
+                </button>
+              </h3>
+
+              <div className="cards">
+                {hotels.slice(0, 2).map(h => (
+                  <div className="card" key={h.id}>
+                    <img
+                      src={h.img}
+                      alt={h.name}
+                      onClick={() => chooseHotel(h)}
+                    />
+                    <b>{h.name}</b>
+                    <small>⭐ {h.rating} ({h.review} รีวิว)</small>
+                    <strong>฿{h.price.toLocaleString()} / คืน</strong>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="section">
+              <h3>ที่พักยอดนิยม</h3>
+              {hotels.slice(2).map(h => (
+                <Row h={h} key={h.id} />
+              ))}
+            </section>
+          </>
+        )}
+
+        {screen === "search" && (
+          <>
+            <Header title="ผลการค้นหา" />
+
+            <div className="summary">
+              ⌖ {dest} · {ci} - {co} · {guest} คน
+              <button onClick={() => go("home")}>แก้ไข</button>
+            </div>
+
+            <div className="filters">
+              <select
+                value={sort}
+                onChange={e => Sort(e.target.value)}
+              >
+                <option value="recommended">แนะนำ</option>
+                <option value="price">ราคาต่ำสุด</option>
+                <option value="rating">คะแนนสูงสุด</option>
+              </select>
+
+              <button onClick={() => K("")}>ทั้งหมด</button>
+              <button onClick={() => K("เชียงใหม่")}>เชียงใหม่</button>
+              <button onClick={() => K("ภูเก็ต")}>ภูเก็ต</button>
+            </div>
+
+            <section className="section">
+              {list.map(h => (
+                <Row h={h} key={h.id} />
+              ))}
+            </section>
+          </>
+        )}
+
+        {screen === "detail" && (
+          <>
+            <div
+              className="detailimg"
+              style={{ backgroundImage: `url(${hotel.img})` }}
+            >
+              <button onClick={() => go("home")}>
+                <ArrowLeft />
+              </button>
+            </div>
+
+            <section className="section">
+              <h2>{hotel.name}</h2>
+              <p>
+                ⭐ {hotel.rating} ({hotel.review} รีวิว)
+                · {hotel.distance}
+              </p>
+
+              <h3>สิ่งอำนวยความสะดวก</h3>
+
+              <div className="amenities">
+                <span><Wifi />Wi-Fi ฟรี</span>
+                <span><Car />ที่จอดรถ</span>
+                <span><Coffee />อาหารเช้า</span>
+                <span><Waves />สระว่ายน้ำ</span>
+              </div>
+
+              <p>{hotel.desc}</p>
+
+              <strong>
+                ฿{hotel.price.toLocaleString()} / คืน
+              </strong>
+
+              <button
+                className="primary"
+                onClick={() => go("checkout")}
+              >
+                จองที่พัก
+              </button>
+            </section>
+          </>
+        )}
+
+        {screen === "checkout" && (
+          <>
+            <Header title="ยืนยันการจอง" />
+
+            <section className="section">
+              <h3>{hotel.name}</h3>
+              <p>{ci} - {co} · {nights} คืน</p>
+
+              <div className="line">
+                <span>ค่าห้องพัก</span>
+                <b>฿{(hotel.price * nights).toLocaleString()}</b>
+              </div>
+
+              <div className="line">
+                <span>ค่าบริการ</span>
+                <b>฿200</b>
+              </div>
+
+              <div className="line total">
+                <b>รวมทั้งหมด</b>
+                <strong>฿{total.toLocaleString()}</strong>
+              </div>
+
+              <label>ชื่อผู้เข้าพัก</label>
+              <input
+                value={guestName}
+                onChange={e => GN(e.target.value)}
+                placeholder={user.name}
+              />
+
+              <label>เบอร์โทรศัพท์</label>
+              <input
+                value={phone}
+                onChange={e => PH(e.target.value)}
+                placeholder="08X-XXX-XXXX"
+              />
+
+              <h3>ช่องทางการชำระเงิน</h3>
+
+              {[
+                ["transfer", "โอนเงินผ่านธนาคาร"],
+                ["card", "บัตรเครดิต / เดบิต"],
+                ["cash", "ชำระ ณ ที่พัก"]
+              ].map(([v, t]) => (
+                <div
+                  className="payment"
+                  key={v}
+                  onClick={() => Pay(v)}
+                >
+                  {t}
+                  <input
+                    type="radio"
+                    checked={payment === v}
+                    readOnly
+                  />
+                </div>
+              ))}
+
+              <button className="primary" onClick={book}>
+                ยืนยันการจอง ฿{total.toLocaleString()}
+              </button>
+            </section>
+          </>
+        )}
+
+        {screen === "success" && receipt && (
+          <section className="success">
+            <CheckCircle2 size={55} />
+            <h2>ยืนยันการจองสำเร็จ!</h2>
+            <p>หมายเลขการจอง {receipt.id}</p>
+            <p>{receipt.hotel}</p>
+            <p>ผู้เข้าพัก: {receipt.name}</p>
+            <h2>฿{receipt.total.toLocaleString()}</h2>
+            <button
+              className="primary"
+              onClick={() => go("home")}
+            >
+              กลับหน้าหลัก
+            </button>
+          </section>
+        )}
+
+        {screen === "favorites" && (
+          <>
+            <Header title="รายการโปรด" />
+            <section className="section">
+              {hotels
+                .filter(h => fav.includes(h.id))
+                .map(h => <Row h={h} key={h.id} />)}
+              {fav.length === 0 && (
+                <p className="empty">ยังไม่มีรายการโปรด</p>
+              )}
+            </section>
+          </>
+        )}
+
+        {["home", "search", "favorites"].includes(screen) && (
+          <footer className="bottomnav">
+            <button onClick={() => go("home")}>
+              <Home /><small>หน้าหลัก</small>
+            </button>
+
+            <button onClick={() => go("search")}>
+              <Search /><small>ค้นหา</small>
+            </button>
+
+            <button onClick={() => go("favorites")}>
+              <Heart /><small>รายการโปรด</small>
+            </button>
+
+            <button onClick={logout}>
+              <LogOut /><small>ออกจากระบบ</small>
+            </button>
+          </footer>
+        )}
+
+      </div>
+    </main>
+  );
 }
